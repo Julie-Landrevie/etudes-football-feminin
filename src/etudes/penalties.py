@@ -89,3 +89,17 @@ def rate_table(p: pd.DataFrame, by: str) -> pd.DataFrame:
         r, lo, hi = wilson(int(g["but"].sum()), len(g))
         rows.append({by: k, "penalties": len(g), "part": len(g) / len(p), "reussite": r, "ic_bas": lo, "ic_haut": hi})
     return pd.DataFrame(rows)
+
+
+def regles_direction(g: pd.DataFrame) -> dict:
+    """Part de penalties cadrés dont une règle simple devine la direction (gauche, centre, droite).
+
+    Sert de « barre à battre » pour tout modèle de prédiction : le hasard (1/3), le choix proportionnel
+    à la répartition habituelle (somme des parts au carré) et « toujours le côté le plus visé ».
+    Les côtés sont vus par la tireuse : sa gauche est la droite de la gardienne.
+    """
+    c = g[g["cote"].isin(["gauche", "centre", "droite"])]["cote"].value_counts()
+    n = int(c.sum())
+    parts = c / n
+    return {"cadres": n, "hasard": 1 / 3, "proportionnel": float((parts ** 2).sum()),
+            "toujours_le_plus_vise": float(parts.max()), "cote_le_plus_vise": str(parts.idxmax())}

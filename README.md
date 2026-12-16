@@ -9,7 +9,10 @@ pip install pandas numpy pytest
 python scripts/etude2_cpa.py           # télécharge les événements (cache dans donnees/) et calcule
 python scripts/etude2_differences.py   # écarts entre groupes, IC 95 %
 python scripts/etude3_penalties.py     # étude 3 (lit les tirs extraits par l'étude 2)
+python scripts/etude3b_barre_a_battre.py  # étude 3 : la barre à battre pour prédire un penalty
 python scripts/etude1_fiabilite.py     # étude 1 (télécharge les événements complets, ~5 min)
+python scripts/etude4_quart_superieur.py  # étude 4 (lit les données joueuses-matchs de l'étude 1)
+python scripts/etude5_phases_ligaf.py  # étude 5 (télécharge les 240 matchs de Liga F 2023/24)
 python -m pytest -q tests
 ```
 
@@ -96,7 +99,9 @@ Fichiers : `resultats/etude2_par_competition.csv`, `resultats/etude2_differences
 3. **Les joueuses tirent bas (79 %) et rarement au centre (6 %, contre 12 % chez les hommes).** La zone la plus visée est en bas, à droite de la gardienne (45 %).
 4. **Aucun écart démontré selon la zone ou le pied.** Les tirs hauts réussissent un peu plus souvent chez les femmes (+10,4 points [−0,4 ; +18,8], 77 tirs hauts), mais sans certitude. Viser le côté naturel ou le côté opposé ne change rien (+2,0 points [−6,9 ; +11,4]).
 
-Fichiers : `resultats/etude3_reussite.csv`, `etude3_zones.csv`, `etude3_cote_pied.csv`, `etude3_comparaisons.csv`.
+5. **La barre à battre pour prédire la direction.** Sur les 355 penalties féminins cadrés en match, deviner au hasard donne 33 % ; choisir selon la répartition habituelle, 46 % ; répondre toujours « gauche de la tireuse », 55 %. En séance (81 cadrés) : 33 %, 41 % et 48 %. Un modèle qui annonce 17 bons sur 20 (85 %) a un intervalle de Wilson de 64 à 95 % : il doit être comparé à ces règles, pas à 33 %.
+
+Fichiers : `resultats/etude3_reussite.csv`, `etude3_zones.csv`, `etude3_cote_pied.csv`, `etude3_comparaisons.csv`, `etude3_barre_a_battre.csv`.
 
 **Limites.**
 - Petit échantillon : la plupart des comparaisons ne peuvent pas trancher, et c'est le résultat lui-même.
@@ -104,6 +109,78 @@ Fichiers : `resultats/etude3_reussite.csv`, `etude3_zones.csv`, `etude3_cote_pie
 - Les séances de tirs au but ne viennent que de tournois (Coupes du monde, Euros), les penalties en match surtout de championnats : la pression, mais aussi les tireuses, diffèrent.
 - Aucune information sur le placement ni sur le plongeon de la gardienne.
 - Comparaison masculine sur 2015/16 seulement.
+
+
+---
+
+## Étude 4 — Les styles les plus intenses sont-ils plus fréquents en WSL ?
+
+![Test du quart supérieur](visuels/etude4_quart_superieur.png)
+
+**Question.** Le rapport « SCOUTED Pro: Women’s Football Edition » (SCOUTED × SkillCorner, décembre 2026) compare les ligues avec un test simple : quelle part des joueuses atteint le niveau des 25 % meilleurs joueurs de Premier League, poste par poste ? Ce test, refait avec des statistiques d'événements StatsBomb, donne-t-il la même image ?
+
+**Données.** Joueuses-saisons de l'étude 1 avec au moins 900 minutes : FA WSL (4 saisons), autres championnats féminins (Frauen-Bundesliga, Liga F, Serie A Women 2023/24, NWSL). Référence : Premier League 2015/16. Groupe témoin masculin : Liga 2015/16, pour voir ce que donne le test entre deux championnats masculins.
+
+**Méthode.** Poste le plus fréquent de la saison (défense, milieu, attaque ; gardiennes exclues). Pour chaque statistique par 90 et chaque poste, seuil = 75e centile des joueurs de Premier League. Si le style était aussi fréquent, 25 % des joueuses le dépasseraient.
+
+**Résultats.**
+
+| Statistique par 90 | WSL | Autres ligues féminines | Liga 2015/16 (témoin) |
+|---|---|---|---|
+| Récupérations | 42 % | 48 % | 20 % |
+| Pressions | 39 % | 48 % | 28 % |
+| Conduites progressives | 12 % | 11 % | 24 % |
+| Duels aériens | 4 % | 4 % | 23 % |
+
+1. **Plus de pressions et de récupérations** que le seuil masculin : 39 % des joueuses de WSL dépassent le quart supérieur pour les pressions (65 % des attaquantes), 42 % pour les récupérations.
+2. **Beaucoup moins de conduites progressives et de duels aériens** : 12 % (4 % des milieux) et 4 %.
+3. **Le témoin masculin reste proche de 25 %** pour ces quatre statistiques (de 20 à 28 %) : l'écart des ligues féminines n'est pas un effet du test.
+
+Fichiers : `resultats/etude4_quart_superieur.csv`, `etude4_quart_superieur_par_poste.csv`.
+
+**Limites.**
+- Comparaison avec une saison masculine ancienne (2015/16), seule disponible en données ouvertes complètes.
+- Une statistique par 90 dépend aussi du temps de possession et du rythme du match : plus de pressions peut signifier plus de ballons perdus à presser, pas un style choisi.
+- Les données d'événements ne mesurent pas l'intensité physique : ce test ne remplace pas celui de SkillCorner, fondé sur le suivi.
+
+---
+
+## Étude 5 — Liga F : passer plus, phase par phase, va-t-il avec les points ?
+
+![Liga F, rang de chaque équipe par phase](visuels/etude5_phases_ligaf.png)
+
+**Question.** Roberto López del Campo (LALIGA, Football Innovation Hub, décembre 2026) a montré que, sur LALIGA 2025/26, les équipes qui passent le plus par minute de possession prennent plus de points. Qu'en est-il en Liga F, et est-ce vrai au sein d'une même équipe d'un match à l'autre ?
+
+**Données.** Liga F 2023/24, 240 matchs, 16 équipes (StatsBomb Open Data).
+
+**Méthode.**
+- Phases selon la position du ballon : construction (tiers défensif), progression (tiers central), création (dernier tiers), plus la contre-attaque.
+- Deux définitions de la contre-attaque, comparées : **A**, possession étiquetée « From Counter » par StatsBomb ; **B**, possession commencée dans sa moitié qui atteint le dernier tiers en 15 secondes au plus.
+- Temps de possession : chaque action reçoit le temps jusqu'à l'action suivante de l'équipe, plafonné à 10 secondes.
+- Lien avec les points : entre équipes (taux sur la saison et points), au sein d'une équipe (écarts à sa moyenne, match par match), et duel direct (l'équipe qui passe le plus gagne-t-elle ?).
+
+**Résultats.**
+
+| Phase | Part du temps | Entre équipes (r) | Au sein d'une équipe (r) | L'équipe qui passe le plus gagne |
+|---|---|---|---|---|
+| Ensemble | 100 % | +0,56 | −0,14 | 51 % (196 matchs) |
+| Construction | 29 % | +0,22 | −0,16 | 46 % |
+| Progression | 44 % | +0,45 | −0,05 | 52 % |
+| Création | 26 % | +0,77 | −0,10 | 55 % |
+| Contre-attaque A | 0,3 % | −0,05 | −0,21 | 6 matchs seulement |
+| Contre-attaque B | 14 % | +0,57 | +0,02 | 53 % |
+
+1. **Entre équipes, oui** : les équipes qui passent le plus prennent plus de points (+0,56), surtout dans le dernier tiers (+0,77).
+2. **Au sein d'une équipe, non** : une équipe ne prend pas plus de points les jours où elle passe plus (−0,14). Passer plus est la marque des meilleures équipes, pas une recette match par match.
+3. **Le duel direct est un pile ou face** : l'équipe qui passe le plus gagne 51 % des 196 matchs décisifs.
+4. **La définition de la contre-attaque change tout** : 0,3 % du temps de possession avec A, 14 % avec B.
+
+Fichiers : `resultats/etude5_resultats.csv`, `etude5_rangs.csv`, `etude5_equipes_matchs.csv`.
+
+**Limites.**
+- Une seule saison, 16 équipes : la corrélation entre équipes repose sur 16 points.
+- Le temps de possession est reconstruit à partir des événements, pas mesuré.
+- Corrélation, pas causalité : une équipe qui mène peut passer moins pour gérer.
 
 ---
 
