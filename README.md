@@ -2,7 +2,7 @@
 
 Une question, des données ouvertes, une réponse chiffrée avec son intervalle de confiance, des limites, et le résultat publié même s'il est nul.
 
-Données : **StatsBomb Open Data** (https://github.com/statsbomb/open-data), sous les conditions de la licence StatsBomb.
+Données : **StatsBomb Open Data** (https://github.com/statsbomb/open-data), sous les conditions de la licence StatsBomb ; étude 7 : **Wikipédia en anglais** (CC BY-SA 4.0).
 
 ```bash
 pip install pandas numpy pytest
@@ -14,6 +14,8 @@ python scripts/etude1_fiabilite.py     # étude 1 (télécharge les événements
 python scripts/etude4_quart_superieur.py  # étude 4 (lit les données joueuses-matchs de l'étude 1)
 python scripts/etude5_phases_ligaf.py  # étude 5 (télécharge les 240 matchs de Liga F 2023/24)
 python scripts/etude6_ligues.py        # étude 6 (cinq championnats, ~2,3 Go la première fois)
+python scripts/etude7_recuperer.py     # étude 7 : pages Wikipédia de la Women's Super League
+python scripts/etude7_grand_stade.py   # étude 7 : tribunes et terrain
 python -m pytest -q tests
 ```
 
@@ -240,6 +242,45 @@ Fichiers : `resultats/etude6_phases.csv`, `etude6_style.csv`, `etude6_equipes.cs
 - 40 comparaisons à 95 % : une ou deux lettres peuvent être dues au hasard. « = » veut dire « pas de différence nette », pas « identiques ».
 - Les notes sont relatives aux cinq championnats de l'étude : elles changeraient avec d'autres.
 - Données d'événements : ni vitesse, ni intensité, ni courses sans ballon.
+
+---
+
+## Étude 7 — Le grand stade, bonne affaire pour les équipes féminines ?
+
+![Affluence médiane par club, stade habituel et grand stade](visuels/etude7_grand_stade.png)
+
+**Questions.** En Women's Super League, les clubs font jouer certains matchs dans le stade principal de leur équipe masculine. (1) Combien de public en plus, à équipe et adversaire comparables ? (2) L'équipe y garde-t-elle son avantage du terrain ?
+
+**Données.** Pages Wikipédia de la WSL et de ses clubs, 2018/19 à 2025/26 sans 2020/21 (huis clos) : 857 matchs joués, stade connu pour 837, affluence connue pour 96 %. Contrôle avec StatsBomb Open Data (quatre saisons) : scores identiques sur 457 matchs ; type de stade identique sur 435 des 438 renseignés.
+
+**Méthode** (fixée avant de regarder les résultats ; détail dans `src/etudes/stade.py`).
+- Grand stade : stade principal de l'équipe masculine à cette date. L'effet se lit dans les 52 clubs-saisons (14 clubs) qui ont joué dans les deux types de stade : chaque équipe est comparée à elle-même.
+- Tribunes : logarithme de l'affluence, corrigé du club-saison, de l'adversaire et du week-end. Résultat : un multiplicateur.
+- Terrain : écart de buts, puis écart de points, corrigés de la force des deux équipes la même saison. Intervalles à 95 %, erreurs groupées par club-saison.
+- Quand les pages des deux clubs divergent, celle du club qui reçoit prime. Un stade corrigé à la main : Manchester United – West Ham du 25 mars 2023, joué à Old Trafford.
+
+**Résultats.**
+
+| Mesure | Effet du grand stade | IC 95 % | Matchs (dont grand stade) |
+|---|---|---|---|
+| Affluence | ×4,7 | ×3,9 à ×5,7 | 531 (128) |
+| Écart de buts | −0,04 | −0,41 à +0,33 | 837 (128) |
+| Écart de points | −0,03 | −0,49 à +0,44 | 837 (128) |
+
+1. **Tribunes : près de cinq fois plus de public**, avec de grands écarts entre clubs : affluence médiane de 42 319 pour Arsenal, 2 261 pour Leicester.
+2. **Terrain : pas de changement visible, mais pas de preuve qu'il n'y en a pas.** L'intervalle est plus large que l'avantage du terrain habituel lui-même (+0,13 but, d'environ 0 à +0,27).
+3. **La comparaison brute trompe.** Sans correction, l'écart de buts tombe de +0,49 à −0,02 dans le grand stade. C'est que les six clubs les plus suivis représentent 64 % des adversaires dans le grand stade, contre 43 % ailleurs.
+4. **Exploratoire : le multiplicateur baisse** d'environ 20 % par saison à clubs constants (×0,80 [0,74 ; 0,86]). Deux explications possibles, non départagées : le public du stade habituel a grandi, et les clubs ouvrent le grand stade à davantage de matchs.
+
+**Robustesse.** Le multiplicateur reste entre ×4,4 et ×6,2 sans Arsenal, sans Chelsea, sans Leicester, sans les matchs au stade discuté, ou par période. Aucune variante ne montre d'effet net sur le terrain.
+
+**Limites.**
+- Les clubs choisissent leurs affiches : la correction porte sur l'adversaire et le week-end, pas sur la promotion, le prix des billets ou l'enjeu. Le multiplicateur n'est pas ce que gagnerait un match pris au hasard.
+- L'affluence annoncée peut compter les billets vendus ou distribués, pas les personnes présentes.
+- Recettes et coûts d'ouverture du stade ne sont pas mesurés : l'étude ne dit pas si l'opération est rentable.
+- Everton 2025/26 joue à Goodison Park, ancien stade de l'équipe masculine, compté comme stade habituel ; sans cette saison, rien ne change.
+
+Fichiers : `resultats/etude7_resultats.csv`, `etude7_clubs.csv`, `etude7_brut.csv`, `etude7_matchs.csv` (tiré de Wikipédia, CC BY-SA 4.0).
 
 ---
 
