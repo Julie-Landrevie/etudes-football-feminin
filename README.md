@@ -171,8 +171,8 @@ Fichiers : `resultats/etude4_quart_superieur.csv`, `etude4_quart_superieur_par_p
 | Contre-attaque A | 0,3 % | −0,05 | −0,21 | 6 matchs seulement |
 | Contre-attaque B | 14 % | +0,57 | +0,02 | 53 % |
 
-1. **Entre équipes, oui** : les équipes qui passent le plus prennent plus de points (+0,56), surtout dans le dernier tiers (+0,77).
-2. **Au sein d'une équipe, non** : une équipe ne prend pas plus de points les jours où elle passe plus (−0,14). Passer plus est la marque des meilleures équipes, pas une recette match par match.
+1. **Au sein d'une équipe, non** : une équipe ne prend pas plus de points les jours où elle passe plus (−0,14, IC 95 % −0,22 à −0,07). Passer plus n'est pas une recette match par match.
+2. **Entre équipes, une piste à confirmer** : celles qui passent le plus ont pris plus de points (+0,56, et +0,77 dans le dernier tiers), mais sur 16 équipes l'intervalle à 95 % du +0,56 va de −0,05 à +0,85, et le lien ne se retrouve pas nettement dans quatre autres championnats (étude 6). *(Lecture corrigée en décembre 2026 : une première version disait « entre équipes, oui ».)*
 3. **Le duel direct est un pile ou face** : l'équipe qui passe le plus gagne 51 % des 196 matchs décisifs.
 4. **La définition de la contre-attaque change tout** : 0,3 % du temps de possession avec A, 14 % avec B.
 
