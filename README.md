@@ -13,6 +13,7 @@ python scripts/etude3b_barre_a_battre.py  # étude 3 : la barre à battre pour p
 python scripts/etude1_fiabilite.py     # étude 1 (télécharge les événements complets, ~5 min)
 python scripts/etude4_quart_superieur.py  # étude 4 (lit les données joueuses-matchs de l'étude 1)
 python scripts/etude5_phases_ligaf.py  # étude 5 (télécharge les 240 matchs de Liga F 2023/24)
+python scripts/etude6_ligues.py        # étude 6 (cinq championnats, ~2,3 Go la première fois)
 python -m pytest -q tests
 ```
 
@@ -178,9 +179,67 @@ Fichiers : `resultats/etude4_quart_superieur.csv`, `etude4_quart_superieur_par_p
 Fichiers : `resultats/etude5_resultats.csv`, `etude5_rangs.csv`, `etude5_equipes_matchs.csv`.
 
 **Limites.**
-- Une seule saison, 16 équipes : la corrélation entre équipes repose sur 16 points.
+- Une seule saison, 16 équipes : la corrélation entre équipes repose sur 16 points (intervalle à 95 % de +0,56 : −0,05 à +0,85) ; voir l'étude 6, qui refait le calcul sur cinq championnats.
 - Le temps de possession est reconstruit à partir des événements, pas mesuré.
 - Corrélation, pas causalité : une équipe qui mène peut passer moins pour gérer.
+
+---
+
+## Étude 6 — Cinq championnats féminins : le même lien partout ? Le même style ?
+
+![Matrice de style de cinq championnats féminins](visuels/etude6_style_ligues.png)
+
+**Questions.** (1) Le résultat de l'étude 5 sur la Liga F tient-il dans d'autres championnats ? (2) Les championnats féminins ont-ils chacun leur style ?
+
+**Données.** FA WSL, Frauen-Bundesliga, Liga F et Serie A Women 2023/24, NWSL 2023 (saison régulière) : 766 matchs, 62 équipes (StatsBomb Open Data).
+
+**Méthode.**
+- Phases : mêmes définitions que l'étude 5 (contre-attaque B). Points par match. Les cinq ligues réunies : écarts à la moyenne de chaque ligue. Intervalles à 95 % par bootstrap, sur les équipes (entre équipes) ou sur les matchs (au sein d'une équipe) ; Wilson pour le duel direct.
+- Style : huit dimensions choisies avant de regarder les résultats, une valeur par équipe sur la saison, puis la moyenne de la ligue. Écart à la moyenne des cinq ligues, en écarts-types entre équipes d'une même ligue. **A** au moins +0,5 ; **B** entre 0 et +0,5 ; **C** entre −0,5 et 0 ; **D** −0,5 ou moins ; **=** quand l'intervalle à 95 % (bootstrap sur les équipes) contient 0. Une lettre dit « plus » ou « moins », jamais « mieux ».
+- Forme inspirée de la matrice physique de SkillCorner et SCOUTED (décembre 2026), qui porte sur des données de tracking ; ici, seulement des événements.
+
+**Résultat 1 : passer plus et prendre des points.**
+
+| Championnat | Entre équipes (r) | Au sein d'une équipe (r) | L'équipe qui passe le plus gagne |
+|---|---|---|---|
+| FA WSL | −0,07 [−0,58 ; +0,58] | −0,02 [−0,13 ; +0,11] | 44 % [35 ; 54], 108 matchs |
+| Frauen-Bundesliga | +0,31 [−0,26 ; +0,86] | −0,19 [−0,30 ; −0,08] | 45 % [36 ; 55], 108 matchs |
+| Liga F | +0,56 [−0,05 ; +0,85] | −0,14 [−0,22 ; −0,07] | 51 % [44 ; 58], 196 matchs |
+| Serie A Women | +0,14 [−0,46 ; +0,65] | +0,00 [−0,12 ; +0,11] | 54 % [45 ; 63], 107 matchs |
+| NWSL 2023 | −0,10 [−0,58 ; +0,35] | −0,09 [−0,19 ; +0,01] | 45 % [36 ; 55], 99 matchs |
+| Cinq ligues | +0,29 [+0,01 ; +0,51] | −0,10 [−0,14 ; −0,05] | 49 % [45 ; 52], 618 matchs |
+
+1. **Le lien entre équipes de la Liga F ne se retrouve pas nettement ailleurs** : les intervalles sont larges (10 à 16 équipes par ligue) et contiennent tous 0, Liga F comprise. Les cinq ligues réunies, il est faible (+0,29 [+0,01 ; +0,51]), plus net dans le dernier tiers (+0,41 [+0,13 ; +0,60]).
+2. **Au sein d'une équipe, l'absence de gain se confirme** : −0,10 [−0,14 ; −0,05]. Passer plus que d'habitude ne va pas avec plus de points.
+3. **Le duel direct reste un pile ou face** : 49 % de 618 matchs décisifs. Dans le tiers défensif, l'équipe qui passe le plus gagne même moins souvent (43 % [39 ; 46]), peut-être parce qu'une équipe menée garde davantage le ballon derrière (non testé).
+
+**Résultat 2 : la matrice de style.**
+
+| Dimension | WSL | Frauen-Bundesliga | Liga F | Serie A | NWSL | Part de la ligue |
+|---|---|---|---|---|---|---|
+| Passes par minute de possession | A | = | = | D | = | 10 % |
+| Part de passes longues (32 m et plus) | C | = | = | = | = | 1 % |
+| Part de passes vers l'avant (à 45° ou moins de l'axe) | D | = | = | = | = | 3 % |
+| Mètres de conduite vers l'avant par minute de possession | D | = | C | A | = | 14 % |
+| Part du temps de possession en transition rapide | D | = | = | A | = | 14 % |
+| Centres pour 100 passes dans le dernier tiers | D | A | = | = | = | 15 % |
+| Pressions par minute de possession adverse | = | = | = | D | = | 1 % |
+| Part des pressions dans le tiers offensif | = | = | = | = | = | 0 % |
+
+« Part de la ligue » : part des écarts entre équipes expliquée par le championnat (oméga carré).
+
+1. **Le style est surtout celui des équipes** : le championnat explique de 0 à 15 % des écarts, et 28 cases sur 40 ne montrent pas de différence nette.
+2. **La WSL est la plus reconnaissable** : plus de passes par minute de possession, moins de conduites, de transitions rapides, de centres et de passes vers l'avant.
+3. **La Serie A est son contraire** : moins de passes, plus de conduites et de transitions, et moins de pressions.
+4. **Le pressing haut ne distingue aucun championnat.**
+
+Fichiers : `resultats/etude6_phases.csv`, `etude6_style.csv`, `etude6_equipes.csv`, `etude6_equipes_matchs.csv.gz`. Commande : `python scripts/etude6_ligues.py` (télécharge environ 2,3 Go la première fois).
+
+**Limites.**
+- Une saison par championnat ; la Serie A finit en deux poules, son calendrier est déséquilibré.
+- 40 comparaisons à 95 % : une ou deux lettres peuvent être dues au hasard. « = » veut dire « pas de différence nette », pas « identiques ».
+- Les notes sont relatives aux cinq championnats de l'étude : elles changeraient avec d'autres.
+- Données d'événements : ni vitesse, ni intensité, ni courses sans ballon.
 
 ---
 
