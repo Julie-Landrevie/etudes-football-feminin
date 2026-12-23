@@ -1,0 +1,28 @@
+measure,variant,matches,big_stadium,club_seasons,effect,low,high
+attendance (multiplier),Main analysis,531,128,52,4.7355,3.9446,5.6851
+"difference in goals, big stadium",Main analysis,837,128,52,-0.0386,-0.4088,0.3317
+"difference in goals, usual home advantage",Main analysis,837,128,52,0.1334,-0.0039,0.2707
+"difference in points, big stadium",Main analysis,837,128,52,-0.0254,-0.4905,0.4398
+"difference in points, usual home advantage",Main analysis,837,128,52,0.1771,0.002,0.3522
+attendance (multiplier),Without matches at a disputed stadium,507,115,51,5.0469,4.1956,6.0708
+"difference in goals, big stadium",Without matches at a disputed stadium,821,115,51,-0.0838,-0.4719,0.3044
+"difference in points, big stadium",Without matches at a disputed stadium,821,115,51,-0.0732,-0.5389,0.3926
+attendance (multiplier),Without Arsenal at home,487,108,48,4.47,3.7252,5.3637
+"difference in goals, big stadium",Without Arsenal at home,765,108,48,-0.2075,-0.6108,0.1958
+"difference in points, big stadium",Without Arsenal at home,765,108,48,-0.1113,-0.6229,0.4002
+attendance (multiplier),Without Chelsea at home,479,115,47,4.7121,3.8536,5.762
+"difference in goals, big stadium",Without Chelsea at home,764,115,47,-0.0792,-0.4813,0.3229
+"difference in points, big stadium",Without Chelsea at home,764,115,47,-0.1765,-0.6795,0.3265
+attendance (multiplier),Without Leicester City at home,509,110,50,4.8384,4.0103,5.8374
+"difference in goals, big stadium",Without Leicester City at home,782,110,50,0.0294,-0.3567,0.4155
+"difference in points, big stadium",Without Leicester City at home,782,110,50,-0.0456,-0.5393,0.448
+attendance (multiplier),2018/19 to 2021/22,153,30,17,6.2149,4.2488,9.0908
+"difference in goals, big stadium",2018/19 to 2021/22,309,30,17,-0.4165,-1.0214,0.1884
+"difference in points, big stadium",2018/19 to 2021/22,309,30,17,0.2882,-0.5177,1.0942
+attendance (multiplier),2022/23 to 2025/26,378,98,35,4.3513,3.5437,5.3431
+"difference in goals, big stadium",2022/23 to 2025/26,528,98,35,0.0876,-0.3663,0.5415
+"difference in points, big stadium",2022/23 to 2025/26,528,98,35,-0.1369,-0.7265,0.4526
+attendance (multiplier),Without Everton 2025/26 (still at Goodison Park),522,127,51,4.7492,3.9485,5.7123
+"difference in goals, big stadium",Without Everton 2025/26 (still at Goodison Park),826,127,51,-0.0256,-0.3932,0.342
+"difference in points, big stadium",Without Everton 2025/26 (still at Goodison Park),826,127,51,-0.0198,-0.4817,0.4421
+"attendance, change in the multiplier per season","Exploratory, same clubs",531,128,52,0.7972,0.7421,0.8563
